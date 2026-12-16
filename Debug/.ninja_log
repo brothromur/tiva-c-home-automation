@@ -1,0 +1,9 @@
+# ninja log v5
+0	625	8191535737895021	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/main.o	15e0d278d5d4384c
+10	238	8191537123346557	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/lm35.o	bc2f97cf2ec22bcc
+61	250	8191537123366547	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/startup_ewarm.o	57a2fd586b62df80
+1	261	8191537123356553	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/io.o	eb753f4a9e8b5299
+71	284	8191537123821602	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/uart.o	355cd512eed5c025
+81	327	8191537123811500	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/systick.o	acd2825f2128667
+19	338	8191537123957854	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Obj/main.o	115bc5808096b8b4
+348	856	8191537129613223	C:/Users/Asus/Personal/College/Senior/Fall/Real-Time Embedded Systems/Project/Debug/Exe/project.out	dcc5b637fe68b3a

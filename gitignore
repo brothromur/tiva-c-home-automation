@@ -1,0 +1,47 @@
+# ---- IAR Embedded Workbench: build output ----
+Debug/
+Release/
+Exe/
+Obj/
+List/
+BrowseInfo/
+*.out
+*.o
+*.a
+*.map
+*.lst
+*.hex
+*.bin
+*.srec
+
+# ---- IAR: generated per machine, rebuilt automatically ----
+*.dep
+settings/
+*.dni
+*.wsdt
+*.dbgdt
+*.cspy.bat
+*.cspy.ps1
+*.crun
+*.xcl
+*.pbd
+*.pbi
+*.pbi.*
+*.pbw
+*.browse
+*.ninja*
+.ninja_*
+cspycomm.log
+*.log
+
+# ---- Editor / OS junk ----
+*.bak
+*~
+Backup*
+.vscode/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Keep these (do NOT ignore): *.eww (workspace), *.ewp (project, files + options),
+# *.ewd (debugger choice), *.ewt (C-STAT settings), *.c, *.h, inc/
