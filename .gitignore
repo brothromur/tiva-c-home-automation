@@ -1,4 +1,4 @@
-# ---- IAR Embedded Workbench: build output ----
+# IAR Embedded Workbench build output
 Debug/
 Release/
 Exe/
@@ -14,7 +14,7 @@ BrowseInfo/
 *.bin
 *.srec
 
-# ---- IAR: generated per machine, rebuilt automatically ----
+# IAR generated and machine-specific files
 *.dep
 settings/
 *.dni
@@ -33,8 +33,12 @@ settings/
 .ninja_*
 cspycomm.log
 *.log
+*.eww
+*.ewp
+*.ewd
+*.ewt
 
-# ---- Editor / OS junk ----
+# Editor and operating system files
 *.bak
 *~
 Backup*
@@ -42,6 +46,3 @@ Backup*
 Thumbs.db
 desktop.ini
 .DS_Store
-
-# Keep these (do NOT ignore): *.eww (workspace), *.ewp (project, files + options),
-# *.ewd (debugger choice), *.ewt (C-STAT settings), *.c, *.h, inc/
