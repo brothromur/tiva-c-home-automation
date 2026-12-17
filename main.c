@@ -2,13 +2,18 @@
 //
 // Two interrupts leave flags, the loop does the work:
 //   UART1 ISR  -> g_line_ready : a command line arrived from the app
-//   SysTick    -> g_tick10     : every 10 ms, check the door;
+//   SysTick    -> g_tick10     : every 10 ms, sample the door;
 //                                every 100 ticks (1 s), send TEMP and ALARM
 // Between interrupts the CPU sleeps on wfi.
 
 #include <string.h>
 #include <stdlib.h>
 #include "app.h"
+
+// Door debounce, shift-register method from Lab 5:
+// the last 12 readings (one per 10 ms tick) must all agree, 120 ms in total.
+// For a faster response use 0x000F (4 readings, 40 ms).
+#define DOOR_MASK 0x0FFF
 
 static uint8_t lamp, plug, door, alarm;   // current states, 0 / 1
 static int32_t limit = 30;                // alarm limit, whole C
@@ -72,7 +77,7 @@ static void Cmd_Handle(char *s){
 int main(void){
     char cmd[16];
     uint8_t ticks = 0;
-    uint8_t last;
+    uint16_t hist;                     // last door readings, newest in bit 0
 
     IO_Init();
     LM35_Init();
@@ -80,7 +85,7 @@ int main(void){
     SysTick_Init();
 
     door = Door_IsOpen();
-    last = door;
+    hist = door ? DOOR_MASK : 0;       // start "settled" in the current state
     temp = LM35_ReadC10();
 
     __asm("CPSIE  I");                 // interrupts on
@@ -95,15 +100,17 @@ int main(void){
         }
 
         if(g_tick10){                  // every 10 ms
-            uint8_t d;
             g_tick10 = 0;
 
-            d = Door_IsOpen();         // same reading twice (20 ms) = no bounce
-            if(d == last && d != door){
-                door = d;
+            hist = ((hist << 1) | Door_IsOpen()) & DOOR_MASK;  // shift in the newest reading
+            if(hist == DOOR_MASK && !door){     // every reading says open
+                door = 1;
                 Send_Door();
             }
-            last = d;
+            else if(hist == 0 && door){         // every reading says closed
+                door = 0;
+                Send_Door();
+            }
 
             if(++ticks >= 100){        // every 1 s
                 ticks = 0;
