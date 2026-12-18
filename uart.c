@@ -20,8 +20,9 @@ void UART1_Init(void){
 
     UART1_CTL_R  = 0;          // off while setting up
     UART1_IBRD_R = 104;        // 9600 baud at 16 MHz
+    UART1_FBRD_R = 11;
     UART1_LCRH_R = 0x60;       // 8 bits, no parity, 1 stop, FIFO off
-    UART1_CC_R   = 0;      UART1_FBRD_R = 11;
+    UART1_CC_R   = 0;          // UART clock = system clock
         // UART clock = system clock
     UART1_IM_R   = 0x10;       // interrupt on receive
     UART1_CTL_R  = 0x301;      // RXE | TXE | UARTEN
