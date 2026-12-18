@@ -12,10 +12,6 @@
 #define PLUG 0x08               // PA3 -> plug relay IN
 #define DOOR 0x10               // PA4 <- door switch (other wire to GND)
 
-// 1 = relay turns ON when IN is pulled LOW (most 2-channel boards).
-// Test: touch IN to GND with a wire. Click = 1. No click = set to 0.
-#define RELAY_ACTIVE_LOW 1
-
 // Flags set by the interrupts, cleared by main
 extern volatile uint8_t g_tick10;     // systick.c: 10 ms passed
 extern volatile uint8_t g_line_ready; // uart.c:    a full line is in g_line
