@@ -14,15 +14,11 @@ void IO_Init(void){
     GPIO_PORTA_DATA_R  &= ~0x0C;  // OFF level first
 #endif
     GPIO_PORTA_DIR_R   |= 0x0C;   // PA2, PA3 outputs
-    GPIO_PORTA_DIR_R   &= ~0x10;  // PA4 input
-    GPIO_PORTA_AFSEL_R &= ~0x1C;  // plain GPIO
-    GPIO_PORTA_PCTL_R  &= ~0x000FFF00;
-    GPIO_PORTA_AMSEL_R &= ~0x1C;  // no analog
     GPIO_PORTA_PUR_R   |= 0x10;   // pull-up on PA4 (switch pulls it to GND)
     GPIO_PORTA_DEN_R   |= 0x1C;   // digital on PA2-PA4
 }
 
-// mask = LAMP or PLUG, on = 1 / 0
+// mask = LAMP or PLUG, on = 1 / 0  
 void Relay_Set(uint8_t mask, uint8_t on){
 #if RELAY_ACTIVE_LOW
     if(on) GPIO_PORTA_DATA_R &= ~mask;
